@@ -77,6 +77,58 @@ document.querySelectorAll('.galeria').forEach(function (g) {
   });
 });
 
+// O que provar: abre um prato por vez, ao passar o mouse, tocar ou usar o teclado.
+document.querySelectorAll('.pratos').forEach(function (lista) {
+  var pratos = [].slice.call(lista.children);
+  function medir() {
+    pratos.forEach(function (p) { p.style.setProperty('--texto-alto', p.querySelector('p').offsetHeight + 'px'); });
+  }
+  function abrir(prato) {
+    pratos.forEach(function (p) {
+      p.classList.toggle('aberto', p === prato);
+      p.querySelector('button').setAttribute('aria-expanded', p === prato);
+    });
+    medir();
+  }
+  pratos.forEach(function (p) {
+    p.querySelector('button').addEventListener('click', function () { abrir(p); });
+    p.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'mouse' && matchMedia('(min-width:1000px)').matches) abrir(p);
+    });
+    p.addEventListener('transitionend', function (e) { if (e.propertyName === 'flex-grow') medir(); });
+  });
+  addEventListener('resize', medir);
+  medir();
+});
+
+// Ícones animados: tocam quando o bloco aparece na tela e de novo ao passar o mouse ou tocar.
+(function () {
+  var cartoes = [].slice.call(document.querySelectorAll('.cartao, [data-anima]'));
+  if (!cartoes.length || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function tocar(c) {
+    var i = c.querySelector('.icone');
+    i.classList.remove('anima');
+    i.getBoundingClientRect(); // faz a animação recomeçar do zero
+    i.classList.add('anima');
+  }
+  var olho = new IntersectionObserver(function (vistos) {
+    vistos.filter(function (v) { return v.isIntersecting; }).forEach(function (v, n) {
+      olho.unobserve(v.target);
+      setTimeout(function () {
+        v.target.classList.remove('espera');
+        v.target.classList.add('toca');
+        tocar(v.target);
+      }, n * 130);
+    });
+  }, { threshold: 0.2 });
+  cartoes.forEach(function (c) {
+    if (c.getBoundingClientRect().top > innerHeight) c.classList.add('espera');
+    olho.observe(c);
+    c.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') tocar(c); });
+    c.addEventListener('click', function () { tocar(c); });
+  });
+})();
+
 // Cada clique em "Falar conosco" é anunciado com o nome da viagem.
 // O evento só fica registrado depois de ligar uma ferramenta (ex.: Google Tag Manager, que lê o dataLayer).
 window.dataLayer = window.dataLayer || [];

@@ -32,13 +32,21 @@ h2{font-weight:700;font-size:clamp(34px,5.2vw,68px);line-height:1.08;letter-spac
 h3{font-weight:600;font-size:24px;line-height:1.25}
 
 /* botões */
-.botao{display:inline-flex;align-items:stretch;min-height:60px;font:600 20px/1.2 Poppins,sans-serif;text-decoration:none;background:var(--laranja);color:#fff;border:2px solid var(--laranja)}
-.botao span{padding:14px 22px;display:flex;align-items:center;white-space:nowrap}
-.botao svg{width:56px;padding:14px;background:#fff;color:var(--laranja-escuro);flex:none;align-self:stretch;height:auto}
-.botao:hover{background:var(--laranja-escuro);border-color:var(--laranja-escuro)}
-.botao.vazado{background:transparent;border-color:rgba(255,255,255,.7)}
+.botao{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:12px 30px 12px 26px;font:600 20px/1.2 Poppins,sans-serif;text-decoration:none;white-space:nowrap;border-radius:99px;background:var(--laranja);color:#fff;box-shadow:0 10px 24px -8px rgba(201,61,20,.65);transition:background .25s,translate .25s,box-shadow .25s}
+.botao>svg{width:28px;height:28px;flex:none}
+.botao:hover{background:var(--laranja-escuro);translate:0 -3px;box-shadow:0 16px 28px -8px rgba(201,61,20,.7)}
+.botao:active{translate:0 0}
+.botao:hover>svg{animation:chama .6s ease-in-out}
+@keyframes chama{20%{transform:rotate(-16deg) scale(1.12)}45%{transform:rotate(14deg) scale(1.12)}70%{transform:rotate(-8deg)}}
+.seta{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--laranja-escuro);overflow:hidden}
+.seta svg{width:22px;height:22px}
+.botao.vazado{padding:9px 10px 9px 26px;gap:16px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);backdrop-filter:blur(10px)}
 .botao.vazado:hover{background:#fff;color:var(--petroleo-escuro)}
-.botao.vazado svg{background:transparent;color:inherit;padding-left:0;width:42px}
+.botao.vazado:hover .seta{background:var(--laranja-escuro);color:#fff}
+a:hover>.seta svg,a:hover>strong .seta svg{animation:passa .5s cubic-bezier(.3,.6,.3,1)}
+a:hover>.lado svg{animation-name:passa-lado}
+@keyframes passa{45%{transform:translateY(130%)}46%{transform:translateY(-130%)}}
+@keyframes passa-lado{45%{transform:translateX(130%)}46%{transform:translateX(-130%)}}
 
 /* 1. topo: foto, nome do país e paisagem recortada, nesta ordem de camadas.
    --p e --pc dizem em que altura da foto fica o pico (computador e celular), para o nome encostar nele. */
@@ -71,9 +79,11 @@ h3{font-weight:600;font-size:24px;line-height:1.25}
   .barra nav .botao{display:none}
   .barra nav a:focus-visible{outline-color:var(--laranja)}
 }
-.topo-base{display:grid;gap:18px;margin-top:252px}
+.topo-base{display:grid;gap:16px;margin-top:226px}
 /* no celular o botão fixo de baixo já é o "Falar conosco"; sem repetir, sobra espaço para a paisagem */
-@media(max-width:999px){.topo .acoes [data-local=topo]{display:none}}
+@media(max-width:999px){
+  .topo .acoes [data-local=topo]{display:none}
+}
 h1{font:700 clamp(38px,4.4vw,64px)/1.06 Poppins,sans-serif;letter-spacing:-.025em;text-wrap:balance}
 .topo-texto p{font-size:20px;line-height:1.45;margin:12px 0 20px;max-width:30em;color:#E4F0F2}
 .acoes{display:flex;flex-wrap:wrap;gap:12px}
@@ -88,7 +98,15 @@ h1{font:700 clamp(38px,4.4vw,64px)/1.06 Poppins,sans-serif;letter-spacing:-.025e
 .parado .pausa .p2{display:block}
 .destino{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding-block:12px 6px;text-decoration:none;line-height:1.5}
 .destino[hidden]{display:none}
-.destino strong{font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.destino{align-items:center}
+.destino strong{display:flex;align-items:center;gap:10px;font-weight:600}
+.destino .seta{width:36px;height:36px}
+.destino:hover .seta{background:var(--laranja);color:#fff}
+@media(max-width:999px){
+  .destino:not([hidden]){display:grid;grid-template-columns:1fr auto;gap:0 16px;line-height:1.4}
+  .destino strong{display:contents}
+  .destino .seta{grid-column:2;grid-row:1/3;width:44px;height:44px}
+}
 @media(min-aspect-ratio:4/5){
   .slide{--alt:max(100%,50vw);--pico:var(--p)}
   .slide picture{aspect-ratio:2/1}
@@ -108,7 +126,7 @@ h1{font:700 clamp(38px,4.4vw,64px)/1.06 Poppins,sans-serif;letter-spacing:-.025e
 .pais img{width:100%;object-position:50% 75%;aspect-ratio:4/3.4;object-fit:cover;transition:transform .5s}
 .pais:hover img{transform:scale(1.04)}
 .pais h3{margin-top:16px;font-size:28px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.pais h3 svg{width:44px;height:44px;padding:9px;background:var(--laranja);color:#fff;flex:none}
+.pais h3 svg{width:44px;height:44px;padding:10px;border-radius:50%;background:var(--laranja);color:#fff;flex:none}
 .pais:hover h3 svg{background:var(--laranja-escuro)}
 .selo{display:inline-block;background:var(--branco);color:var(--laranja-escuro);font:600 18px/1 Poppins,sans-serif;padding:10px 14px}
 .pais .selo{position:absolute;left:14px;top:14px}
@@ -117,8 +135,9 @@ h1{font:700 clamp(38px,4.4vw,64px)/1.06 Poppins,sans-serif;letter-spacing:-.025e
 .porque-grade{display:grid;gap:36px;margin-top:36px}
 .porque-grade>img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%}
 .motivos{display:grid;gap:30px}
-.motivos li{display:grid;grid-template-columns:60px 1fr;gap:4px 18px}
-.motivos svg{width:60px;height:60px;padding:14px;background:var(--laranja);color:#fff;grid-row:span 2}
+.motivos li{display:grid;grid-template-columns:84px 1fr;gap:4px 20px;align-content:center}
+.motivos .icone{grid-row:span 2;margin:0;align-self:center}
+.motivos h3{align-self:end}
 
 /* 4. roteiros */
 .viagem-topo{display:grid;gap:18px;margin-bottom:36px}
@@ -144,13 +163,13 @@ h1{font:700 clamp(38px,4.4vw,64px)/1.06 Poppins,sans-serif;letter-spacing:-.025e
 .trilho img{width:100%;aspect-ratio:4/3.3;object-fit:cover}
 .trilho figcaption{padding:14px 140px 0 0;min-height:62px;font-weight:600;line-height:1.35;color:var(--titulo)}
 .setas{position:absolute;right:0;bottom:0;display:flex;gap:8px}
-.setas button{width:56px;height:56px;border:0;background:var(--laranja);color:#fff;padding:14px;cursor:pointer}
+.setas button{width:56px;height:56px;border-radius:50%;border:0;background:var(--laranja);color:#fff;padding:14px;cursor:pointer}
 .setas button:hover{background:var(--laranja-escuro)}
 .setas button:first-child svg{transform:scaleX(-1)}
 .setas svg{display:block;width:28px;height:28px}
 .inclui{margin-top:32px}
-.inclui li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--linha);line-height:1.45}
-.inclui li svg{width:26px;height:26px;color:var(--destaque);margin-top:1px}
+.inclui li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linha);line-height:1.45}
+.inclui .icone{width:44px;height:44px;margin:0}
 .inclui li.forte{font-weight:600;color:var(--titulo)}
 .nao{margin-top:20px}
 .nao strong{color:var(--titulo)}
@@ -158,7 +177,8 @@ h1{font:700 clamp(38px,4.4vw,64px)/1.06 Poppins,sans-serif;letter-spacing:-.025e
 /* 5. como funciona */
 .passos{display:grid;gap:14px;margin-top:36px}
 .passos li{background:var(--claro);padding:26px 22px}
-.passos b{display:block;font:700 56px/1 Poppins,sans-serif;color:var(--petroleo);margin-bottom:16px}
+.passo-topo{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px}
+.passos b{font:700 56px/1 Poppins,sans-serif;color:var(--petroleo);opacity:.3}
 .passos h3{margin-bottom:8px}
 
 /* 6. perguntas */
@@ -178,7 +198,7 @@ details p{padding:0 20px 22px}
 .final .caixa{display:grid;gap:26px;justify-items:start}
 .final h2{color:#fff;font-size:clamp(46px,9vw,124px)}
 .final p{font:600 24px/1.4 Poppins,sans-serif;max-width:24em}
-.final .botao{background:var(--petroleo-escuro);border-color:var(--petroleo-escuro)}
+.final .botao{background:var(--petroleo-escuro);box-shadow:0 12px 26px -8px rgba(3,40,49,.6)}
 .final .botao:hover{background:var(--petroleo)}
 footer{background:var(--petroleo-escuro);color:#DCEBEE;padding-block:52px}
 footer .caixa{display:grid;gap:32px}
@@ -191,8 +211,8 @@ footer dt{font-weight:600;color:#fff}
 .creditos li{padding:12px 0;border-bottom:1px solid var(--linha);overflow-wrap:anywhere}
 .creditos h1{font-size:40px;color:var(--petroleo-escuro)}
 
-.fixo{position:fixed;inset:auto 0 0 0;z-index:10;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--petroleo-escuro)}
-.fixo .botao{width:100%;justify-content:space-between}
+.fixo{position:fixed;inset:auto 0 0 0;z-index:10;padding:10px var(--borda) calc(14px + env(safe-area-inset-bottom));pointer-events:none}
+.fixo .botao{width:100%;pointer-events:auto;box-shadow:0 10px 26px rgba(2,40,49,.45)}
 
 @media(min-width:700px){
   .paises ul{grid-template-columns:repeat(3,1fr);gap:20px}
@@ -212,7 +232,8 @@ footer dt{font-weight:600;color:#fff}
   .barra nav a:not(.botao,[aria-current]){text-decoration:none}
   .barra nav a:not(.botao){font-weight:600;padding-block:12px}
   .barra nav a:not(.botao):hover{text-decoration:underline;text-underline-offset:6px}
-  .barra .botao{min-height:52px;font-size:18px}
+  .barra .botao{min-height:52px;font-size:18px;padding:10px 24px 10px 20px}
+  .barra .botao>svg{width:24px;height:24px}
   .topo{min-height:max(100svh,680px)}
   .topo-conteudo{padding-bottom:52px}
   .topo-base{grid-template-columns:minmax(0,1fr) 420px;align-items:end;gap:48px;margin-top:300px}
@@ -256,17 +277,128 @@ footer dt{font-weight:600;color:#fff}
 .lugares h3{margin:0 0 8px}
 .lugares div{padding-top:18px}
 .dia-tag{font:600 18px/1.3 Poppins,sans-serif;color:var(--destaque);margin-bottom:4px}
-.sabores ul{display:grid;gap:0 48px;margin-top:28px}
-.sabores li{padding:22px 0;border-bottom:1px solid var(--linha)}
-.sabores h3{margin-bottom:6px}
+/* o que provar: painéis com foto; um fica aberto por vez */
+.pratos{display:flex;flex-direction:column;gap:10px;height:800px;margin-top:32px}
+.prato{position:relative;overflow:hidden;flex:1 1 0;min-height:0;min-width:0;transition:flex-grow .55s cubic-bezier(.2,.7,.2,1);background:var(--petroleo)}
+.prato.aberto{flex-grow:3.4}
+.prato img{position:absolute;left:0;top:50%;width:100%;height:max(100%,420px);max-width:none;object-fit:cover;transform:translateY(-50%);transition:scale 1.2s cubic-bezier(.2,.7,.2,1)}
+.prato.aberto img{scale:1.06}
+.prato::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(2,40,49,.86),rgba(2,40,49,.26) 60%,rgba(2,40,49,.1));transition:opacity .4s}
+.prato.aberto::after{background:linear-gradient(to top,rgba(2,40,49,.94) 8%,rgba(2,40,49,.72) 32%,rgba(2,40,49,0) 66%)}
+.prato h3{position:absolute;inset:0;z-index:1}
+.prato button{width:100%;height:100%;border:0;background:none;color:#fff;font:600 24px/1.2 Poppins,sans-serif;text-align:left;padding:0 20px 20px;display:flex;align-items:flex-end;cursor:pointer}
+.prato button:focus-visible{outline-offset:-6px}
+.prato p{position:absolute;z-index:2;left:20px;right:20px;bottom:20px;color:#fff;pointer-events:none;opacity:0;visibility:hidden;translate:0 12px}
+.prato.aberto p{opacity:1;visibility:visible;translate:0 0;transition:opacity .4s .25s,translate .4s .25s}
+.prato.aberto button{padding-bottom:calc(var(--texto-alto,60px) + 28px)}
+
+/* bom saber: cartões com ícone animado. A animação toca ao aparecer e de novo ao passar o mouse ou tocar */
 .saber{display:grid;gap:14px;margin-top:36px}
-.saber div{background:#fff;padding:24px 22px}
-.saber dt{font:600 22px/1.3 Poppins,sans-serif;color:var(--titulo);margin-bottom:6px}
+.cartao{background:#fff;padding:26px 24px 28px;transition:translate .3s,box-shadow .3s}
+.cartao dt{font-weight:600;color:var(--destaque)}
+.cartao strong{display:block;font:700 26px/1.2 Poppins,sans-serif;color:var(--titulo);margin:2px 0 8px}
+.escuro .icone,.numeros .icone{color:#fff}
+.escuro .painel .icone{color:var(--petroleo)}
+.numeros .icone{width:64px;height:64px;margin-bottom:12px}
+.icone{display:block;width:84px;height:84px;color:var(--petroleo);margin-bottom:16px;overflow:visible}
+.i-tomada{overflow:hidden}
+.icone .cheio{fill:var(--laranja);stroke:var(--laranja)}
+.icone .l{stroke:var(--laranja)}
+.icone g,.icone path,.icone circle,.icone ellipse{transform-box:view-box;transform-origin:32px 32px}
+.i-relogio .hora{rotate:60deg}
+.i-dianoite .dia-sol{translate:-10px -8px;scale:.72}
+.i-dianoite .noite-lua{translate:13px 13px;scale:.6}
+.espera{opacity:0;translate:0 28px}
+.toca{animation:surge .6s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes surge{from{opacity:0;translate:0 28px}}
+.anima .raios{animation:roda 4s ease-in-out}
+.anima .folha{animation:folha 2s ease-in 2}.anima .f2{animation-delay:.5s}
+@keyframes roda{to{transform:rotate(180deg)}}
+@keyframes folha{0%{transform:translate(0,-14px) rotate(0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(6px,50px) rotate(40deg);opacity:0}}
+.anima .v{stroke-dasharray:80;animation:vento 1.5s ease-out 2}.anima .v2{animation-delay:.2s}.anima .v3{animation-delay:.4s}
+@keyframes vento{from{stroke-dashoffset:80}60%,to{stroke-dashoffset:0}}
+.i-frio .mercurio{stroke-width:5;stroke-dasharray:27;stroke-dashoffset:14}
+.anima .mercurio{animation:esfria 2.4s ease-in-out}
+@keyframes esfria{0%,15%{stroke-dashoffset:0}100%{stroke-dashoffset:14}}
+.anima.i-frio{animation:treme .18s linear 1.6s 6}
+@keyframes treme{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.anima .fl{animation:neva 1.4s linear 3}.anima .fl2{animation-delay:.45s}.anima .fl3{animation-delay:.2s}
+@keyframes neva{0%{transform:translateY(-8px);opacity:0}30%{opacity:1}100%{transform:translateY(14px);opacity:0}}
+.anima .dia-sol{animation:some 3.6s ease-in-out}
+.anima .noite-lua{animation:nasce 3.6s ease-in-out}
+@keyframes some{0%,30%{translate:0 0;scale:1}60%,75%{translate:0 40px;scale:.5;opacity:0}}
+@keyframes nasce{0%,35%{translate:0 -40px;scale:.5;opacity:0}60%,80%{translate:0 0;scale:1;opacity:1}}
+.anima .gira{transform-origin:32px 30px;animation:moeda 2.4s cubic-bezier(.3,.1,.3,1)}
+.anima .sombra{transform-origin:32px 58px;animation:sombra 2.4s cubic-bezier(.3,.1,.3,1)}
+@keyframes moeda{0%{transform:none}10%{transform:translateY(-6px) scaleX(.1)}20%{transform:translateY(-12px)}30%{transform:translateY(-14px) scaleX(.1)}40%{transform:translateY(-12px)}50%{transform:translateY(-8px) scaleX(.1)}60%{transform:none}70%{transform:scaleX(.1)}80%,100%{transform:none}}
+@keyframes sombra{20%,40%{transform:scaleX(.55)}60%{transform:none}}
+.anima .minuto{animation:volta 2.6s ease-in-out}
+.anima.r1 .hora{animation:h1 2.6s ease-in-out}
+.anima.r2 .hora{animation:h2 2.6s ease-in-out}
+.anima.r2 .minuto{animation-name:volta2}
+.anima.r0{animation:toque .16s linear 2.4s 5}
+@keyframes volta{from{transform:rotate(360deg)}}
+@keyframes volta2{from{transform:rotate(720deg)}}
+@keyframes h1{from{transform:rotate(30deg)}}
+@keyframes h2{from{transform:rotate(60deg)}}
+@keyframes toque{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.anima .b1{transform-origin:14px 36px;animation:pula 1.8s 2}
+.anima .b2{transform-origin:48px 58px;animation:pula2 1.8s 2}
+@keyframes pula{0%{transform:scale(0)}18%{transform:scale(1.12)}28%,100%{transform:none}}
+@keyframes pula2{0%,35%{transform:scale(0)}52%{transform:scale(1.14)}62%,100%{transform:none}}
+.i-tomada .plugue{transform:translateX(9px)}
+.anima .plugue{animation:encaixa 1.9s cubic-bezier(.5,0,.2,1) 2}
+@keyframes encaixa{0%{transform:translateX(-12px)}40%,100%{transform:translateX(9px)}}
+.anima .faisca{animation:faisca 1.9s 2}
+@keyframes faisca{0%,38%{opacity:0}46%{opacity:1;transform:translateY(-3px)}54%{opacity:.2}62%,100%{opacity:1}}
+.anima .carimbo{transform-origin:49px 47px;animation:carimba 1.8s 2}
+@keyframes carimba{0%,20%{transform:scale(2.2) rotate(-25deg);opacity:0}42%{transform:scale(.88);opacity:1}54%,100%{transform:none}}
+.i-cancela .braco{transform-origin:15px 34px;transform:rotate(-38deg)}
+.anima .braco{animation:abre 3s ease-in-out}
+@keyframes abre{0%,20%{transform:rotate(0)}55%{transform:rotate(-62deg)}75%,100%{transform:rotate(-38deg)}}
+.anima .g1{animation:entra .7s backwards}.anima .g3{animation:entra .7s .15s backwards}
+.anima .g2{animation:pulo 1.1s .5s 3}
+@keyframes entra{from{transform:translateY(16px);opacity:0}}
+@keyframes pulo{0%,60%,100%{transform:none}30%{transform:translateY(-7px)}}
+.icone .coracao{transform-origin:32px 16px}
+.i-camisa .coracao{transform-origin:32px 35px}
+.anima .coracao{animation:bate .8s .4s 5}
+@keyframes bate{0%,45%,100%{transform:none}22%{transform:scale(1.3)}}
+.anima .corpo{animation:mexe .5s 2}
+@keyframes mexe{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.anima .t{stroke-dasharray:1;animation:risca .5s .4s backwards}.anima .t2{animation-delay:1s}.anima .t3{animation-delay:1.6s}
+@keyframes risca{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.icone .voa{transform:translateY(4px)}
+.anima .voa{animation:decola 2.6s cubic-bezier(.4,0,.3,1)}
+@keyframes decola{0%{transform:translate(-34px,14px) rotate(14deg);opacity:0}15%{opacity:1}35%{transform:translate(-14px,12px) rotate(12deg)}75%{transform:translate(4px,-4px) rotate(-6deg)}}
+.anima .lente{transform-origin:32px 36px;animation:foca 1.3s 3}
+.anima .flash{animation:faisca 1.3s 3}
+@keyframes foca{0%,25%,60%,100%{transform:none}40%{transform:scale(1.7)}}
+.anima .dias5 path{animation:surgeponto .3s backwards}.anima .dias5 .d1{animation-delay:.3s}.anima .dias5 .d2{animation-delay:.6s}.anima .dias5 .d3{animation-delay:.9s}.anima .dias5 .d4{animation-delay:1.2s}.anima .dias5 .d5{animation-delay:1.5s}
+@keyframes surgeponto{from{opacity:0}}
+.anima .cai{transform-origin:32px 51px;animation:cai 1.5s cubic-bezier(.4,0,.6,1) 2}
+@keyframes cai{0%{transform:translateY(-30px);opacity:0}30%{transform:none;opacity:1}38%{transform:scale(1.12,.86)}52%{transform:translateY(-8px)}66%,100%{transform:none}}
+.anima .o1{animation:onda 1.2s 3}.anima .o2{animation:onda 1.2s .25s 3}
+@keyframes onda{0%{opacity:.1}50%{opacity:1}}
+.anima .z1{animation:sono 1.6s 2}.anima .z2{animation:sono 1.6s .4s 2 backwards}
+@keyframes sono{0%{opacity:0;transform:translate(-5px,9px)}60%{opacity:1;transform:none}}
+.i-camisa .balanca{transform-origin:32px 4px}
+.anima .balanca{animation:mexe 1s 2}
+.i-ferry{overflow:hidden}
+.anima .navega{transform-origin:32px 50px;animation:navega 1.6s ease-in-out 2}
+@keyframes navega{0%,100%{transform:none}25%{transform:translateY(-1px) rotate(-5deg)}75%{transform:translateY(1px) rotate(5deg)}}
+.anima .onda{animation:onda-mar 1.6s linear 2}
+@keyframes onda-mar{from{transform:none}to{transform:translateX(-20px)}}
+.trilha{stroke-dasharray:.09 .07}
+.anima .trilha{stroke-dasharray:1;animation:sobe 2.4s ease-in-out}
+@keyframes sobe{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.anima .bandeira{transform-origin:26px 18px;animation:finca 3s}
+@keyframes finca{0%,72%{transform:scale(0)}86%{transform:scale(1.2)}100%{transform:none}}
 .outros{display:grid;gap:14px;margin-top:36px}
 .outros a{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:18px;text-decoration:none;background:var(--claro)}
 .outros img{width:120px;height:96px;object-fit:cover}
 .outros strong{display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 24px/1.2 Poppins,sans-serif;color:var(--titulo);padding-right:18px}
-.outros svg{width:44px;height:44px;padding:9px;background:var(--laranja);color:#fff;flex:none}
+.outros svg{width:44px;height:44px;padding:10px;border-radius:50%;background:var(--laranja);color:#fff;flex:none}
 .outros a:hover svg{background:var(--laranja-escuro)}
 
 /* privacidade */
@@ -286,12 +418,21 @@ footer dt{font-weight:600;color:#fff}
 .politica table{border-collapse:collapse;width:100%}
 .politica th,.politica td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--linha);width:50%}
 .politica th{font:600 18px/1.3 Poppins,sans-serif;color:var(--titulo)}
-@media(min-width:700px){.lugares{grid-template-columns:1fr 1fr}.sabores ul,.saber{grid-template-columns:1fr 1fr}}
+@media(min-width:700px){.lugares{grid-template-columns:1fr 1fr}.saber{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){
   .lugares{grid-template-columns:repeat(3,1fr);gap:56px 28px;margin-top:56px}
   .saber{grid-template-columns:repeat(3,1fr);margin-top:56px;gap:18px}
-  .saber div{padding:30px 28px}
+  .cartao{padding:32px 30px}
+  .pratos{flex-direction:row;height:500px;margin-top:56px;gap:12px}
+  .prato img{left:50%;top:0;width:max(100%,640px);height:100%;transform:translateX(-50%)}
+  .prato button{font-size:21px;padding:0 18px 24px}
+  .prato.aberto button{font-size:32px;padding-inline:28px}
+  .prato p{left:28px;right:auto;bottom:26px;width:min(440px,calc(100% - 56px));font-size:20px;line-height:1.45}
   .outros{grid-template-columns:repeat(3,1fr);margin-top:56px;gap:20px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(min-width:1000px) and (max-width:1199px){.prato:not(.aberto) button{font-size:18px;padding-inline:12px 6px}}
+@media(hover:hover){.cartao:hover{translate:0 -6px;box-shadow:0 18px 36px rgba(3,63,76,.14)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{transition:none!important;animation:none!important}}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+a[href^="mailto:"]{display:inline-block;padding:12px 0;overflow-wrap:anywhere}
